@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.4.6 - 2026-12-05
 
 - Added support for the `x` and `y` offsets of `path` elements in `canvas`
 - Fixed `canvas` elements not reserving space for `path` elements
