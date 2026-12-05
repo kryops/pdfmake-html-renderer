@@ -4,7 +4,9 @@
   import {
     getOrderedListEntryStyleString,
     getOrderedListStyleString,
+    hasAlignedListMarkers,
   } from '../styling/list'
+  import { getDocument } from '../context'
   import ContentRenderer from './ContentRenderer.svelte'
 
   export interface Props {
@@ -13,12 +15,14 @@
 
   let { node }: Props = $props()
 
+  const document = $derived(getDocument())
   let entriesToRender = $derived(getListItemsToRender(node.ol))
 </script>
 
 <ol
   start={node.start}
   class:phr-reversed={node.reversed}
+  class:phr-alignedMarkers={hasAlignedListMarkers(node, document.styles)}
   style={getOrderedListStyleString(node)}
 >
   {#each entriesToRender as [entry, nextEntry]}
@@ -61,6 +65,17 @@
     color: var(--marker-color);
     content: var(--separator1) counter(item, var(--list-type, decimal))
       var(--separator2);
+  }
+
+  /* Inline marker right before the aligned first line. The negative margin
+     cancels its width, so that it does not shift the line. */
+  .phr-alignedMarkers > li::before {
+    position: static;
+    display: inline-block;
+    width: var(--marker-width, 1.5em);
+    margin-left: calc(-1 * var(--marker-width, 1.5em));
+    text-align: left;
+    text-indent: 0;
   }
 
   .phr-customCounter::before {

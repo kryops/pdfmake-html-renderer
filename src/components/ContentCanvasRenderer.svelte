@@ -66,7 +66,9 @@
       {/if}
     {:else if (element as unknown as CanvasPath).type === 'path'}
       <!-- path data is unitless, so we scale it from px to pt -->
-      <g transform="scale({4 / 3})">
+      <g
+        transform="scale({4 / 3}) translate({(element as unknown as CanvasPath).x || 0} {(element as unknown as CanvasPath).y || 0})"
+      >
         <path {...getCanvasPathProperties(element as unknown as CanvasPath, `${uid}-gradient${index}`)} />
       </g>
     {/if}

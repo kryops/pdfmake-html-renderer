@@ -1,18 +1,48 @@
 import type {
+  Alignment,
   Content,
   ContentOrderedList,
   ContentUnorderedList,
   OrderedListElement,
+  StyleDictionary,
   UnorderedListElement,
 } from 'pdfmake/interfaces'
 import type { CssDictionary } from './css-dictionary'
 import { getStyleString } from './utils'
+
+/** The alignment of a list, from its own properties or its named styles */
+function getListAlignment(
+  node: ContentUnorderedList | ContentOrderedList,
+  styles: StyleDictionary | undefined
+): Alignment | undefined {
+  if (node.alignment) return node.alignment
+  const names = Array.isArray(node.style) ? node.style : [node.style]
+  let alignment: Alignment | undefined
+  for (const entry of names) {
+    const style = typeof entry === 'string' ? styles?.[entry] : entry
+    if (style?.alignment) alignment = style.alignment
+  }
+  return alignment
+}
+
+/**
+ * pdfmake places the markers of centered or right-aligned lists
+ * right before the aligned first line of each item
+ */
+export function hasAlignedListMarkers(
+  node: ContentUnorderedList | ContentOrderedList,
+  styles: StyleDictionary | undefined
+): boolean {
+  const alignment = getListAlignment(node, styles)
+  return alignment === 'center' || alignment === 'right'
+}
 
 export function getUnorderedListStyleString(
   node: ContentUnorderedList
 ): string | undefined {
   const style: CssDictionary = {
     'list-style-type': node.type ?? 'disc',
+    '--list-type': node.type ?? 'disc',
   }
 
   if (node.markerColor) style['--marker-color'] = node.markerColor
@@ -29,6 +59,7 @@ export function getUnorderedListEntryStyleString(
 
   if (entry.listType) {
     style['list-style-type'] = entry.listType
+    style['--list-type'] = entry.listType
   }
 
   if (entry.markerColor) {

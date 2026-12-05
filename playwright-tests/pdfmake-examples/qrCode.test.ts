@@ -35,7 +35,7 @@ const document: TDocumentDefinitions = {
     '\\n',
 
     header('same long text with fit = 100 and padding = 1 modules in pixel'),
-    { qr: longText, fit: 150, padding: 1 } as any,
+    { qr: longText, fit: 150, padding: 1 },
   ],
 }
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Added support for the `x` and `y` offsets of `path` elements in `canvas`
+- Fixed `canvas` elements not reserving space for `path` elements
+- Fixed list markers not following the alignment of centered or right-aligned lists
+- Fixed explicit line breaks and spaces being removed from text with `noWrap`
+
 ## v0.4.5 - 2026-11-20
 
 - Added support for tiling patterns in `canvas` fills and table cells (`fillColor`, `overlayPattern`)

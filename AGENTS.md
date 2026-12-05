@@ -4,7 +4,7 @@ Svelte renderer that displays pdfmake document definitions as HTML. Source in `s
 
 ## pdfmake upstream
 
-The pdfmake sources are checked out in `pdfmake/` (git-ignored). Use them as the reference when comparing behavior and when porting upstream changes (layout, defaults, new properties) to the renderer. Always check out the current master.
+The pdfmake sources are checked out in `pdfmake/` (git-ignored). Use them as the reference when comparing behavior and when porting upstream changes (layout, defaults, new properties) to the renderer. Always check out the current master. `.pdfmake-upstream-commit` records the last upstream commit that has been ported; the `port-pdfmake-upstream` skill describes the porting workflow.
 
 ## Visual regression tests
 

@@ -6,8 +6,8 @@ import type {
   CanvasPolyline,
   CanvasRect,
   ContentCanvas,
-  Dash,
 } from 'pdfmake/interfaces'
+import { measurePath } from './canvas-path'
 import { opacityColor } from './utils'
 
 type Properties = Record<string, string>
@@ -36,6 +36,14 @@ export function getCanvasProperties(node: ContentCanvas): Properties {
 
         const h = Math.max(element.y1, element.y2)
         if (h > height) height = h
+      } else if ((element as unknown as CanvasPath).type === 'path') {
+        const path = element as unknown as CanvasPath
+        const bounds = measurePath(typeof path.d === 'string' ? path.d : '')
+        const w = bounds.width + (path.x || 0)
+        if (w > width) width = w
+
+        const h = bounds.height + (path.y || 0)
+        if (h > height) height = h
       } else if ('points' in element && Array.isArray(element.points)) {
         element.points.forEach(point => {
           if (!point) return
@@ -56,6 +64,9 @@ export function getCanvasProperties(node: ContentCanvas): Properties {
 export interface CanvasPath extends CanvasLineElement, CanvasFilledElement {
   type: 'path'
   d: string
+  /** Offset of the path */
+  x?: number
+  y?: number
 }
 
 function getCanvasFilledElementProperties(
@@ -111,7 +122,7 @@ function getCanvasLineElementProperties(
   }
 
   if (element.dash && typeof element.dash === 'object') {
-    const { space, length, phase } = element.dash as Dash & { phase?: number }
+    const { space, length, phase } = element.dash
     properties['stroke-dasharray'] =
       `${length}${unit},${space || length}${unit}`
     if (phase) properties['stroke-dashoffset'] = phase + unit

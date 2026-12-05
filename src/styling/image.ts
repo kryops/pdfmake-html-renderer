@@ -2,13 +2,6 @@ import type { ContentImage, ContentSvg } from 'pdfmake/interfaces'
 import type { CssDictionary } from './css-dictionary'
 import { getStyleString } from './utils'
 
-type SizeConstraints = {
-  minWidth?: number
-  maxWidth?: number
-  minHeight?: number
-  maxHeight?: number
-}
-
 /**
  * pdfmake uses the pixel dimensions of images (and the width/height of SVGs)
  * as points, while browsers use them as CSS pixels.
@@ -53,7 +46,7 @@ export function getImageStyleString(
 ) {
   const style: CssDictionary = {}
 
-  const { minWidth, maxWidth, minHeight, maxHeight } = node as SizeConstraints
+  const { minWidth, maxWidth, minHeight, maxHeight } = node
   const hasConstraints = [minWidth, maxWidth, minHeight, maxHeight].some(
     value => typeof value === 'number'
   )

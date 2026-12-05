@@ -47,15 +47,15 @@ const naturalSize: TDocumentDefinitions = {
 const sizeConstraints: TDocumentDefinitions = {
   content: [
     'maxWidth (50x50)',
-    { image: IMG, width: 200, maxWidth: 50 } as any,
+    { image: IMG, width: 200, maxWidth: 50 },
     'maxHeight (30x30)',
-    { image: IMG, width: 200, maxHeight: 30 } as any,
+    { image: IMG, width: 200, maxHeight: 30 },
     'minHeight (60x60)',
-    { image: IMG, height: 20, minHeight: 60 } as any,
+    { image: IMG, height: 20, minHeight: 60 },
     'minWidth (40x40)',
-    { image: IMG, width: 20, minWidth: 40 } as any,
+    { image: IMG, width: 20, minWidth: 40 },
     'maxWidth without size (5x5)',
-    { image: IMG, maxWidth: 5 } as any,
+    { image: IMG, maxWidth: 5 },
   ],
 }
 
@@ -139,7 +139,7 @@ const vectors: TDocumentDefinitions = {
           x2: 200,
           y2: 15,
           lineWidth: 3,
-          dash: { length: 10, phase: 5 } as any,
+          dash: { length: 10, phase: 5 },
         },
         {
           type: 'rect',
@@ -150,7 +150,7 @@ const vectors: TDocumentDefinitions = {
           lineWidth: 4,
           lineCap: 'round',
           dash: { length: 4, space: 8 },
-        } as any,
+        },
         {
           type: 'line',
           x1: 300,
@@ -171,6 +171,31 @@ const vectors: TDocumentDefinitions = {
         },
       ],
     },
+    'Paths with x/y offset, curve and arc extremes reserve space',
+    {
+      canvas: [
+        {
+          type: 'path',
+          d: 'M 0 0 L 60 0 L 30 40 Z',
+          color: 'red',
+          x: 20,
+          y: 10,
+        } as any,
+        {
+          type: 'path',
+          d: 'M 100 20 C 120 -10 160 70 180 20',
+          lineColor: 'blue',
+          lineWidth: 2,
+        } as any,
+        {
+          type: 'path',
+          d: 'M 200 20 a 30 30 0 0 0 60 0',
+          lineColor: 'green',
+          lineWidth: 2,
+        } as any,
+      ],
+    },
+    'Text after the paths',
   ],
 }
 

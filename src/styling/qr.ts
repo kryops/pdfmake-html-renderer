@@ -11,7 +11,7 @@ export function getQrStyleString(node: ContentQr, src: string) {
     parseInt(decodeURIComponent(src).match(/viewBox="0 0 (\d+) (\d+)"/i)![1]) *
     defaultZoom
 
-  const naturalPadding = ((node as any).padding ?? 0) * defaultZoom
+  const naturalPadding = (node.padding ?? 0) * defaultZoom
 
   if (node.fit) {
     const padding = naturalPadding * (node.fit / naturalWidth)

@@ -29,6 +29,8 @@ Playground: https://kryops.github.io/pdfmake-html-renderer/
   - Widths behave slightly differently, especially when combining `*` and `auto` widths
   - Snaking columns do not support custom widths, and break at different places
 - **Relative positioning** ignores the `alignment` property
+- **Line height** is always applied like `lineHeightMode: 'css'` (`fontSize * lineHeight`), while pdfmake by default multiplies the natural height of the font
+- **Lists** only place markers next to the aligned text if the list itself (or one of its named styles) specifies `alignment: 'center'` or `'right'`, and not for items that start with a block (e.g. a nested `stack`)
 - **QR Codes** look slightly different to the ones created by `pdfmake`, and may be larger for some values of `fit`
 - **Attachments** are not displayed
 - **Sections** support is limited:

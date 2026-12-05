@@ -136,9 +136,11 @@ export function getStyleDictionary(
   if (style.fillOpacity != null)
     obj['--fill-opacity'] = String(style.fillOpacity)
 
+  // pdfmake keeps spaces and explicit line breaks with noWrap. Only the text
+  // itself uses `pre`, so that whitespace between elements still collapses.
   if (style.noWrap) {
     obj['white-space'] = 'nowrap'
-    obj['--white-space'] = 'nowrap'
+    obj['--white-space'] = 'pre'
   }
 
   if (style.columnGap != null) {

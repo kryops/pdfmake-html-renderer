@@ -56,6 +56,14 @@ const longWords: TDocumentDefinitions = {
       },
     },
     { text: 'noWrap is not broken: Averyveryveryverylongword', noWrap: true },
+    {
+      text: [
+        'noWrap keeps\nexplicit ',
+        { text: 'line', bold: true },
+        ' breaks',
+      ],
+      noWrap: true,
+    },
   ],
 }
 

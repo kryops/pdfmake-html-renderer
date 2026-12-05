@@ -4,7 +4,9 @@
   import {
     getUnorderedListEntryStyleString,
     getUnorderedListStyleString,
+    hasAlignedListMarkers,
   } from '../styling/list'
+  import { getDocument } from '../context'
   import ContentRenderer from './ContentRenderer.svelte'
 
   export interface Props {
@@ -13,10 +15,14 @@
 
   let { node }: Props = $props()
 
+  const document = $derived(getDocument())
   let entriesToRender = $derived(getListItemsToRender(node.ul))
 </script>
 
-<ul style={getUnorderedListStyleString(node)}>
+<ul
+  style={getUnorderedListStyleString(node)}
+  class:phr-alignedMarkers={hasAlignedListMarkers(node, document.styles)}
+>
   {#each entriesToRender as [entry, nextEntry]}
     <li style={getUnorderedListEntryStyleString(entry)}>
       <ContentRenderer node={entry} />
@@ -36,5 +42,12 @@
 
   li::marker {
     color: var(--marker-color);
+  }
+
+  /* Inline marker right before the aligned first line. The negative indent
+     cancels its width, so that it does not shift the line. */
+  .phr-alignedMarkers > li {
+    list-style-position: inside;
+    text-indent: -1em;
   }
 </style>
